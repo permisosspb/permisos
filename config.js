@@ -1,2 +1,2 @@
-const SUPABASE_URL = 'https://SU-PROYECTO.supabase.co';
-const SUPABASE_KEY = 'SU_LLAVE_PUBLICABLE'; // nunca la llave secreta
+const SUPABASE_URL = 'https://bdnomcyhsqgnvdplxefx.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkbm9tY3loc3FnbnZkcGx4ZWZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTY2MTAsImV4cCI6MjExMzQ3MjYxMH0.OWDOppnlb2QRER24G8eR9sMKhLlUTq6xXvQax_sU_Ho';
