@@ -197,6 +197,11 @@ $('en').onclick=async()=>{
   $('cl').value='';
   if(error)return alert(error.message==='Invalid login credentials'?'Usuario o contraseña incorrectos':error.message);
   entrar()};
-$('salir').onclick=async()=>{await db.auth.signOut();location.reload()};
+$('salir').onclick=async()=>{
+  $('salir').disabled=true;
+  // Si Supabase no responde en 3 segundos, se cierra igual en este navegador
+  try{await Promise.race([db.auth.signOut({scope:'local'}),new Promise(ok=>setTimeout(ok,3000))])}catch(e){console.error(e)}
+  Object.keys(localStorage).filter(k=>k.startsWith('sb-')&&k.includes('-auth-token')).forEach(k=>localStorage.removeItem(k));
+  location.reload()};
 db.auth.getSession().then(({data})=>{if(data.session)entrar()});
 </script></body></html>
